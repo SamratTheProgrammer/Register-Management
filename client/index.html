@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Registration</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+    </button>
+
+    <div class="page-background"></div>
+
+    <div class="container">
+        <header class="main-header">
+            <h1>Hackathon Registration</h1>
+            <p>Join the ultimate building experience. Max 6 members per team.</p>
+        </header>
+
+        <div class="card registration-card">
+            <!-- Stepper Indicators -->
+            <div class="stepper-indicators">
+                <div class="step active" id="indicator-step1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Team Details</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="indicator-step2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Members</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="indicator-step3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Review</div>
+                </div>
+            </div>
+
+            <form id="registrationForm">
+                <!-- Step 1: Team Details -->
+                <div class="form-step active" id="step1">
+                    <h2>Team Details</h2>
+                    <div class="form-group">
+                        <label for="teamName">Team Name <span class="required">*</span></label>
+                        <input type="text" id="teamName" name="teamName" required minlength="3" maxlength="30"
+                            placeholder="Awesome Team">
+                        <small class="error-msg" id="teamNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="college">College / University Name <span class="required">*</span></label>
+                        <input type="text" id="college" name="college" required placeholder="University of ...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectTitle">Project Idea Title <span class="required">*</span></label>
+                        <input type="text" id="projectTitle" name="projectTitle" required
+                            placeholder="Innovative Solution">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDescription">Project Idea Description <span class="optional">(Optional,
+                                30-300 chars)</span></label>
+                        <textarea id="projectDescription" name="projectDescription" minlength="30" maxlength="300"
+                            placeholder="Briefly describe your idea..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamSize">Team Size <span class="required">*</span></label>
+                        <select id="teamSize" name="teamSize" required>
+                            <option value="" disabled selected>Select size (1-6)</option>
+                            <option value="1">1 Member</option>
+                            <option value="2">2 Members</option>
+                            <option value="3">3 Members</option>
+                            <option value="4">4 Members</option>
+                            <option value="5">5 Members</option>
+                            <option value="6">6 Members</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions right">
+                        <button type="button" class="btn btn-primary" id="nextToStep2">Next: Members &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Members -->
+                <div class="form-step" id="step2">
+                    <h2>Team Members</h2>
+                    <p class="subtitle">Member 1 will automatically be assigned as the Team Leader.</p>
+                    <div class="members-container" id="membersContainer">
+                        <!-- Dynamic member inputs injected here -->
+                    </div>
+                    <small class="error-msg" id="membersError"></small>
+
+                    <div class="form-actions space-between">
+                        <button type="button" class="btn btn-secondary" id="backToStep1">&larr; Back</button>
+                        <button type="button" class="btn btn-primary" id="nextToStep3">Next: Review &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Review & Submit -->
+                <div class="form-step" id="step3">
+                    <h2>Review Registration</h2>
+
+                    <div class="summary-card" id="summaryView">
+                        <!-- Summary injected here -->
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="confirmation" required>
+                            I confirm details are correct <span class="required">*</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions space-between">
+                        <button type="button" class="btn btn-secondary" id="backToStep2">&larr; Back</button>
+                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                            Register Team
+                            <div class="spinner" id="submitSpinner"></div>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer-links">
+            <a href="admin.html">Admin Portal</a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal card">
+            <div class="success-icon">✓</div>
+            <h2>Registration Successful!</h2>
+            <p>Your team has been registered for the hackathon.</p>
+            <div class="registration-id-box">
+                <span id="regIdDisplay"></span>
+                <button type="button" id="copyRegId" title="Copy ID">📋</button>
+            </div>
+            <button class="btn btn-primary" id="closeModalBtn">Done</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+    <script src="theme.js"></script>
+</body>
+
+</html>
